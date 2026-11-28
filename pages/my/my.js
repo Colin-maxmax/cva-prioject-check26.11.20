@@ -137,8 +137,8 @@ Page({
     wx.navigateTo({ url: '/pages/privacy/privacy' });
   },
 
-  goFamily() {
-    wx.showToast({ title: '家人档案即将上线', icon: 'none' });
+  goHospitals() {
+    wx.navigateTo({ url: '/pages/hospitals/hospitals' });
   },
 
   goReminder() {

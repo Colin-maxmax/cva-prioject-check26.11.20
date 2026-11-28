@@ -1,0 +1,34 @@
+.hospital-page {
+  padding: 24rpx;
+}
+
+.map-caption {
+  color: #475569;
+  margin-bottom: 16rpx;
+  font-size: 26rpx;
+}
+
+.hospital-map {
+  width: 100%;
+  height: 720rpx;
+}
+
+.detail-card {
+  margin-top: 20rpx;
+  padding: 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
+}
+
+.hospital-name {
+  color: #16243a;
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.hospital-address {
+  color: #475569;
+  font-size: 28rpx;
+  line-height: 1.5;
+}

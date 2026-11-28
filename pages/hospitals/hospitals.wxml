@@ -1,0 +1,10 @@
+<view class="hospital-page">
+  <view class="map-caption">韶关市 · 已收录 {{markers.length}} 个院区</view>
+  <map class="hospital-map" latitude="{{latitude}}" longitude="{{longitude}}"
+    scale="{{12}}" markers="{{markers}}" include-points="{{markers}}" bindmarkertap="onMarkerTap" />
+  <view class="detail-card" wx:if="{{selectedHospital}}">
+    <view class="hospital-name">{{selectedHospital.name}}</view>
+    <view class="hospital-address">{{selectedHospital.address}}</view>
+  </view>
+  <view class="detail-card hospital-address" wx:else>点击地图标点查看院区和地址</view>
+</view>

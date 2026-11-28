@@ -8,6 +8,7 @@
       "pages/index/index",
       "pages/report/report",
       "pages/my/my",
+      "pages/hospitals/hospitals",
       "pages/assessment/assessment",
       "pages/result/result",
       "pages/history/history",
@@ -59,5 +60,6 @@
       ]
     },
     "style": "v2",
+    "lazyCodeLoading": "requiredComponents",
     "sitemapLocation": "sitemap.json"
   }

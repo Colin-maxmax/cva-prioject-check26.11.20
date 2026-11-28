@@ -47,10 +47,9 @@
       <view class="row-label">我的评估记录</view>
       <view class="chevron">›</view>
     </view>
-    <view class="row" bindtap="goFamily">
-      <view class="row-icon teal">家</view>
-      <view class="row-label">家人档案</view>
-      <view class="tag">即将上线</view>
+    <view class="row" bindtap="goHospitals">
+      <view class="row-icon teal">医</view>
+      <view class="row-label">附近医院</view>
       <view class="chevron">›</view>
     </view>
     <view class="row" bindtap="goReminder">

@@ -2,7 +2,10 @@
   "compileType": "miniprogram",
   "libVersion": "trial",
   "packOptions": {
-    "ignore": [],
+    "ignore": [
+      { "type": "folder", "value": "stroke-ai-backend-main" },
+      { "type": "file", "value": "stroke-ai-backend-main.zip" }
+    ],
     "include": []
   },
   "setting": {
