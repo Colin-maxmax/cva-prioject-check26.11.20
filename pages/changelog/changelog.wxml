@@ -2,6 +2,18 @@
   <view class="doc-title">版本更新公告</view>
   <view class="doc-meta">卒防智控小程序</view>
 
+  <view class="version-item minor">
+    <view class="version-head">
+      <text class="version-badge">v2.6.0</text>
+      <text class="type-badge">特征更新</text>
+      <text class="version-date">2026-11-29</text>
+    </view>
+    <view class="version-line">· 「我的」新增「附近医院」入口，可在地图和列表查看广东省内已收录的院区</view>
+    <view class="version-line">· 支持主动定位，按到院区的直线距离排序，并打开地图导航</view>
+    <view class="version-line">· 支持按二甲、三甲筛选已核实等级的医院，部分院区已补充所属医院的等级与专长</view>
+    <view class="version-line">· 修复地图在筛选结果为空时可能出现的渲染异常</view>
+  </view>
+
   <view class="version-item patch">
     <view class="version-head">
       <text class="version-badge">v2.5.1</text>

@@ -1,10 +1,27 @@
 <view class="hospital-page">
-  <view class="map-caption">韶关市 · 已收录 {{markers.length}} 个院区</view>
-  <map class="hospital-map" latitude="{{latitude}}" longitude="{{longitude}}"
-    scale="{{12}}" markers="{{markers}}" include-points="{{markers}}" bindmarkertap="onMarkerTap" />
-  <view class="detail-card" wx:if="{{selectedHospital}}">
+  <view class="map-caption">广东省 · 当前显示 {{markers.length}} 个院区</view>
+  <button class="action" size="mini" loading="{{locating}}" disabled="{{locating}}" bindtap="locate">定位到我</button>
+  <view class="hospital-address" wx:if="{{locationMessage}}">{{locationMessage}}</view>
+  <button class="action" wx:if="{{locationDenied}}" size="mini" bindtap="openLocationSettings">开启定位权限</button>
+  <view class="filters">
+    <button wx:for="{{filters}}" wx:key="*this" size="mini"
+      class="filter {{grade === item ? 'active' : ''}}" data-grade="{{item}}" bindtap="onFilterTap">{{item}}</button>
+  </view>
+  <map id="hospitalMap" class="hospital-map" latitude="{{latitude}}" longitude="{{longitude}}"
+    scale="{{scale}}" markers="{{markers}}" bindmarkertap="onMarkerTap" />
+  <view id="hospitalDetail" class="detail-card" wx:if="{{selectedHospital}}">
     <view class="hospital-name">{{selectedHospital.name}}</view>
     <view class="hospital-address">{{selectedHospital.address}}</view>
+    <view class="hospital-address">所属医院等级：{{selectedHospital.grade || '待核实'}}</view>
+    <view class="hospital-address">所属医院专长：{{selectedHospital.specialties || '待核实'}}</view>
+    <view class="hospital-address" wx:if="{{selectedHospital.qualificationPending}}">公立属性待核实</view>
+    <button class="action" size="mini" bindtap="openNavigation">导航</button>
   </view>
-  <view class="detail-card hospital-address" wx:else>点击地图标点查看院区和地址</view>
+  <view class="detail-card hospital-address" wx:elif="{{markers.length}}">点击标点或下方列表查看院区详情</view>
+  <view class="detail-card hospital-address" wx:else>暂无已核实为{{grade}}的院区，可切换到「全部」。</view>
+  <view class="detail-card" wx:for="{{hospitals}}" wx:key="id" data-id="{{item.id}}" bindtap="onHospitalTap">
+    <view class="hospital-name">{{item.name}}</view>
+    <view class="hospital-address">{{item.address}}</view>
+    <view class="hospital-address" wx:if="{{item.distanceLabel}}">直线距离 {{item.distanceLabel}}</view>
+  </view>
 </view>

@@ -10,7 +10,29 @@
 
 .hospital-map {
   width: 100%;
-  height: 720rpx;
+  height: 560rpx;
+}
+
+.filters {
+  display: flex;
+  gap: 12rpx;
+  margin: 16rpx 0;
+}
+
+.filter, .action {
+  margin-left: 0;
+  margin-right: 0;
+  color: #185aab;
+  background: #eaf3ff;
+}
+
+.filter.active {
+  color: #fff;
+  background: #2563eb;
+}
+
+.detail-card .action {
+  margin-top: 16rpx;
 }
 
 .detail-card {

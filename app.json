@@ -59,6 +59,12 @@
         }
       ]
     },
+    "permission": {
+      "scope.userLocation": {
+        "desc": "用于在附近医院页面计算您到各院区的直线距离"
+      }
+    },
+    "requiredPrivateInfos": ["getLocation"],
     "style": "v2",
     "lazyCodeLoading": "requiredComponents",
     "sitemapLocation": "sitemap.json"
