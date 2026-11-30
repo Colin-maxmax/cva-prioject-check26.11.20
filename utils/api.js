@@ -144,6 +144,7 @@ module.exports = {
   isConfigured: isConfigured,
   me: function () { return request('me'); },
   updateProfile: function (input) { return request('updateProfile', input); },
+  deleteAccount: function (input) { return request('deleteAccount', input); },
   setUser: function (user) {
     if (user) wx.setStorageSync(USER_KEY, user);
   },

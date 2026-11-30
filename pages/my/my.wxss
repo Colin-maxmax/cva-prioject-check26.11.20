@@ -299,6 +299,117 @@ page {
   color: #EF4444;
 }
 
+.del-mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(17, 24, 39, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60rpx;
+  z-index: 60;
+  box-sizing: border-box;
+}
+
+.del-box {
+  width: 100%;
+  max-width: 580rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 40rpx 36rpx 32rpx;
+  box-sizing: border-box;
+}
+
+.del-title {
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.del-desc {
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  color: #6b7280;
+  line-height: 1.6;
+}
+
+.del-field {
+  margin-top: 26rpx;
+  height: 84rpx;
+  padding: 0 22rpx;
+  background: #f5f7fa;
+  border-radius: 14rpx;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.del-label {
+  width: 120rpx;
+  flex-shrink: 0;
+  font-size: 25rpx;
+  color: #6b7280;
+}
+
+.del-input {
+  flex: 1;
+  font-size: 27rpx;
+  color: #1f2937;
+}
+
+.del-actions {
+  display: flex;
+  margin-top: 34rpx;
+}
+
+.del-cancel,
+.del-confirm {
+  flex: 1;
+  height: 84rpx;
+  line-height: 84rpx;
+  padding: 0;
+  border-radius: 42rpx;
+  font-size: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.del-cancel {
+  background: #f3f5f9;
+  color: #6b7280;
+  margin-right: 18rpx;
+}
+
+.del-confirm {
+  background: #EF4444;
+  color: #fff;
+  font-weight: 600;
+}
+
+.del-cancel::after,
+.del-confirm::after {
+  border: none;
+}
+
+.danger-zone {
+  margin: 44rpx 32rpx 0;
+  text-align: center;
+  padding: 12rpx 0;
+}
+
+.danger-text {
+  display: inline-block;
+  font-size: 24rpx;
+  color: #EF4444;
+  padding-bottom: 4rpx;
+  border-bottom: 1rpx solid #EF4444;
+}
+
 .version {
   text-align: center;
   color: #9ca3af;

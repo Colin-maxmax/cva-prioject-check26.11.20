@@ -47,7 +47,7 @@
         },
         {
           "pagePath": "pages/ai/ai",
-          "text": "AI助手",
+          "text": "健康助手",
           "iconPath": "images/tab/ai.png",
           "selectedIconPath": "images/tab/ai-active.png"
         },

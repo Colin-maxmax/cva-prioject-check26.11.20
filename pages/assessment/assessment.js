@@ -1,6 +1,8 @@
 const api = require('../../utils/api.js');
 const rf = require('../../utils/rfModel.js');
 
+const DRAFT_KEY = 'assessment_draft';
+
 const EMPTY_FORM = {
   patientName: '',
   age: '',
@@ -64,6 +66,62 @@ Page({
       return;
     }
     this.loadProfiles();
+    this.maybeRestoreDraft();
+  },
+
+  /* ---------- 草稿 ---------- */
+
+  saveDraft(formData) {
+    try {
+      wx.setStorageSync(DRAFT_KEY, { formData, savedAt: Date.now() });
+    } catch (err) {
+      // 存储失败不影响提交
+    }
+  },
+
+  clearDraft() {
+    try {
+      wx.removeStorageSync(DRAFT_KEY);
+    } catch (err) {
+      // ignore
+    }
+  },
+
+  maybeRestoreDraft() {
+    if (this.draftChecked) return;
+    this.draftChecked = true;
+
+    const draft = wx.getStorageSync(DRAFT_KEY);
+    if (!draft || !draft.formData) return;
+
+    const name = draft.formData.patientName
+      ? `「${draft.formData.patientName}」的评估`
+      : '一次评估';
+
+    wx.showModal({
+      title: '发现未提交的评估',
+      content: `检测到${name}填写内容尚未提交，是否恢复？`,
+      confirmText: '恢复',
+      cancelText: '放弃',
+      success: (res) => {
+        if (res.confirm) this.restoreDraft(draft.formData);
+        else this.clearDraft();
+      }
+    });
+  },
+
+  restoreDraft(formData) {
+    const merged = Object.assign({}, EMPTY_FORM, formData);
+    const habits = Array.isArray(merged.dietaryHabits) ? merged.dietaryHabits : [];
+    const dietaryOptions = this.data.dietaryOptions.map((opt) => ({
+      ...opt,
+      checked: habits.includes(opt.value)
+    }));
+
+    this.setData({ formData: merged, dietaryOptions }, () => {
+      this.calculateBMI();
+      wx.showToast({ title: '已恢复填写内容', icon: 'none' });
+    });
   },
 
   // 按姓名缓存历史记录里的基本信息，供下次自动带出
@@ -224,6 +282,9 @@ Page({
       ...risk
     };
 
+    // 提交前先存草稿，避免网络中断后内容丢失
+    this.saveDraft(data);
+
     this.setData({ submitting: true });
     wx.showLoading({ title: '提交中...', mask: true });
 
@@ -241,6 +302,7 @@ Page({
       }
 
       wx.hideLoading();
+      this.clearDraft();
 
       wx.navigateTo({
         url: `/pages/result/result?result=${encodeURIComponent(JSON.stringify(risk))}`

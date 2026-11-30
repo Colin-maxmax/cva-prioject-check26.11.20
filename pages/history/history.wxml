@@ -49,11 +49,14 @@
       </view>
     </view>
 
-    <view wx:if="{{filtered.length === 0}}" class="empty-card">
+    <view wx:if="{{loadingMore}}" class="list-tip">正在加载更多…</view>
+    <view wx:elif="{{!hasMore && filtered.length > 0}}" class="list-tip">没有更多了</view>
+
+    <view wx:if="{{filtered.length === 0 && !loading}}" class="empty-card">
       <view class="empty-icon">记</view>
-      <view class="empty-title">{{assessments.length === 0 ? '还没有评估记录' : '当前筛选下没有记录'}}</view>
-      <view class="empty-desc">{{assessments.length === 0 ? '完成一次脑卒中风险自测后，记录会显示在这里。' : '换一个风险等级看看。'}}</view>
-      <view wx:if="{{assessments.length === 0}}" class="empty-action" bindtap="goAssessment">开始评估 ›</view>
+      <view class="empty-title">{{filter === '全部' ? '还没有评估记录' : '当前筛选下没有记录'}}</view>
+      <view class="empty-desc">{{filter === '全部' ? '完成一次脑卒中风险自测后，记录会显示在这里。' : '换一个风险等级看看。'}}</view>
+      <view wx:if="{{filter === '全部'}}" class="empty-action" bindtap="goAssessment">开始评估 ›</view>
     </view>
 
     <view wx:if="{{legacyCount > 0}}" class="legacy-card">

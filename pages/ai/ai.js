@@ -208,6 +208,10 @@ Page({
 
   /* ---------- 输入与提问 ---------- */
 
+  goSupport() {
+    wx.navigateTo({ url: '/pages/support/support' });
+  },
+
   onInput(e) {
     this.setData({ input: e.detail.value });
   },

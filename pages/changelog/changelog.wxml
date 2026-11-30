@@ -2,6 +2,18 @@
   <view class="doc-title">版本更新公告</view>
   <view class="doc-meta">卒防智控小程序</view>
 
+  <view class="version-item patch">
+    <view class="version-head">
+      <text class="version-badge">v2.6.1</text>
+      <text class="type-badge">修订补丁</text>
+      <text class="version-date">2026-11-30</text>
+    </view>
+    <view class="version-line">· 评估记录支持分页加载，记录较多时更流畅</view>
+    <view class="version-line">· 评估提交失败时自动保存草稿，下次进入可恢复填写</view>
+    <view class="version-line">· 健康助手页常驻显示 AI 内容免责提示</view>
+    <view class="version-line">· 「我的」新增账号注销入口，可自助删除账号及数据</view>
+  </view>
+
   <view class="version-item minor">
     <view class="version-head">
       <text class="version-badge">v2.6.0</text>
@@ -21,7 +33,7 @@
       <text class="version-date">2026-11-19</text>
     </view>
     <view class="version-line">· 客服消息增加头像，方便区分用户与工作人员</view>
-    <view class="version-line">· AI 健康助手改为底部导航入口，首页不再单独展示</view>
+    <view class="version-line">· 底部导航「AI 助手」更名为「健康助手」</view>
     <view class="version-line">· 账号 ID 改为 CFZK 编号，按注册顺序排列</view>
     <view class="version-line">· 更新《隐私政策》与《用户协议》，补充 AI 助手与头像昵称说明</view>
   </view>

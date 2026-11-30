@@ -5,13 +5,19 @@ const NOTICES = [
   {
     icon: '公',
     tone: 'blue',
-    text: '版本更新：卒防智控 v2.4.0 已上线，新增 AI 健康助手',
+    text: '版本更新：卒防智控 v2.6.1 已上线，优化记录加载与填写体验',
     action: 'changelog'
+  },
+  {
+    icon: '院',
+    tone: 'teal',
+    text: '附近医院：查看已收录院区，可按距离排序并一键导航',
+    action: 'hospitals'
   },
   {
     icon: '智',
     tone: 'blue',
-    text: 'AI 健康助手已上线：有健康方面的疑问，可以随时问我',
+    text: '健康助手：有健康方面的疑问，可以随时问我',
     action: 'ai'
   },
   {
@@ -98,6 +104,7 @@ Page({
     if (!notice) return;
     if (notice.action === 'changelog') this.goChangelog();
     else if (notice.action === 'ai') this.goAi();
+    else if (notice.action === 'hospitals') this.goHospitals();
   },
 
   riskColor(level) {
@@ -189,6 +196,10 @@ Page({
 
   goAi() {
     wx.switchTab({ url: '/pages/ai/ai' });
+  },
+
+  goHospitals() {
+    wx.navigateTo({ url: '/pages/hospitals/hospitals' });
   },
 
   goFaq() {

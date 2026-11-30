@@ -16,6 +16,9 @@ Page({
     filters: ['全部', '高风险', '中风险', '低风险'],
     total: 0,
     highCount: 0,
+    page: 0,
+    hasMore: false,
+    loadingMore: false,
     detail: null,
     showDetail: false,
     speaking: false,
@@ -74,39 +77,75 @@ Page({
     return list.filter((item) => item.riskLevel === filter);
   },
 
-  commitList(list, extra) {
-    const total = list.length;
-    const highCount = list.filter((item) => item.riskLevel === '高风险').length;
-    const filtered = this.applyFilter(list, this.data.filter);
-    this.setData({
-      assessments: list,
-      filtered,
-      total,
-      highCount,
-      ...(extra || {})
+  dedupe(list) {
+    const seen = new Set();
+    return list.filter((item) => {
+      const key = item.id != null
+        ? String(item.id)
+        : `${item.patientName || ''}_${item.date || ''}_${item.riskLevel || ''}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
     });
   },
 
-  async loadHistory() {
+  async loadHighCount() {
+    try {
+      const data = await api.listAssessments({ limit: 1, riskLevel: '高风险' });
+      this.setData({ highCount: Number(data.total) || 0 });
+    } catch (err) {
+      // 拿不到就用已加载数据估算
+      this.setData({
+        highCount: this.data.assessments.filter((item) => item.riskLevel === '高风险').length
+      });
+    }
+  },
+
+  async loadHistory(reset = true) {
     if (!this.requireToken()) return;
-    if (this.data.loading) return;
-    this.setData({ loading: true });
+    if (reset) {
+      if (this.data.loading) return;
+      this.setData({ loading: true });
+    } else {
+      if (this.data.loadingMore || !this.data.hasMore) return;
+      this.setData({ loadingMore: true });
+    }
+
+    const filter = this.data.filter;
+    const page = reset ? 1 : this.data.page + 1;
 
     try {
-      const data = await api.listAssessments({ limit: 200 });
-      const list = this.sortByDate((data.items || []).map((item) => this.normalizeItem(item)));
-      wx.setStorageSync('assessments_cache', list);
+      const payload = { page, pageSize: 20 };
+      if (filter !== '全部') payload.riskLevel = filter;
 
-      const legacyLocal = wx.getStorageSync('assessments');
-      const legacyCount = Array.isArray(legacyLocal) ? legacyLocal.length : 0;
-      this.commitList(list, {
+      const data = await api.listAssessments(payload);
+      const items = (data.items || []).map((item) => this.normalizeItem(item));
+      const list = reset ? items : this.dedupe(this.data.assessments.concat(items));
+      const total = data.total != null ? Number(data.total) : list.length;
+
+      this.setData({
+        assessments: list,
+        filtered: list,
+        total,
+        page,
+        hasMore: list.length < total,
         offline: false,
-        legacyCount,
+        legacyCount: (wx.getStorageSync('assessments') || []).length,
         canImportLegacy: api.getLoginType() !== 'account'
       });
+
+      if (reset && filter === '全部') {
+        wx.setStorageSync('assessments_cache', list);
+      }
+      if (reset) this.loadHighCount();
     } catch (err) {
       if (err.code === 'UNAUTHORIZED' || err.code === 'TOKEN_EXPIRED') {
         wx.reLaunch({ url: '/pages/login/login' });
+        return;
+      }
+
+      if (!reset) {
+        wx.showToast({ title: '加载失败，请稍后重试', icon: 'none' });
         return;
       }
 
@@ -117,7 +156,13 @@ Page({
         : (Array.isArray(legacy) ? legacy : []);
       const list = this.sortByDate(rawList.map((item) => this.normalizeItem(item)));
 
-      this.commitList(list, {
+      this.setData({
+        assessments: list,
+        filtered: this.applyFilter(list, filter),
+        total: list.length,
+        highCount: list.filter((item) => item.riskLevel === '高风险').length,
+        page: 1,
+        hasMore: false,
         offline: true,
         legacyCount: Array.isArray(legacy) ? legacy.length : 0,
         canImportLegacy: api.getLoginType() !== 'account'
@@ -127,16 +172,19 @@ Page({
         wx.showToast({ title: '网络异常，显示本机记录', icon: 'none' });
       }
     } finally {
-      this.setData({ loading: false });
+      this.setData({ loading: false, loadingMore: false });
     }
+  },
+
+  onReachBottom() {
+    this.loadHistory(false);
   },
 
   setFilter(e) {
     const level = e.currentTarget.dataset.level;
-    this.setData({
-      filter: level,
-      filtered: this.applyFilter(this.data.assessments, level)
-    });
+    if (level === this.data.filter) return;
+    this.setData({ filter: level, assessments: [], filtered: [], page: 0, hasMore: false });
+    this.loadHistory(true);
   },
 
   viewDetail(e) {

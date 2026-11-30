@@ -300,6 +300,36 @@ page {
   color: #2F80ED;
 }
 
+.support-entry {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14rpx 24rpx;
+  background: #f8fafc;
+  border-top: 1rpx solid #eef2f7;
+  font-size: 24rpx;
+  flex-shrink: 0;
+}
+
+.support-entry-text {
+  color: #9ca3af;
+}
+
+.support-entry-link {
+  color: #2F80ED;
+  margin-left: 8rpx;
+}
+
+.ai-disclaimer {
+  flex-shrink: 0;
+  padding: 10rpx 24rpx 0;
+  background: #fff;
+  text-align: center;
+  font-size: 21rpx;
+  color: #b0b7c3;
+  line-height: 1.4;
+}
+
 .input-bar {
   display: flex;
   align-items: center;

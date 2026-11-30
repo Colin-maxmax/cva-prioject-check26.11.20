@@ -102,6 +102,7 @@
       <view class="chevron">›</view>
     </view>
 
+
     <button class="row row-btn" open-type="feedback">
       <view class="row-icon purple">反</view>
       <view class="row-label">意见反馈</view>
@@ -128,5 +129,31 @@
     </view>
   </view>
 
+  <view class="danger-zone" bindtap="goDeleteAccount">
+    <text class="danger-text">注销账号</text>
+  </view>
+
   <view class="version">卒防智控 v{{version}}</view>
+
+  <view class="del-mask" wx:if="{{showDeleteModal}}" bindtap="closeDeleteModal">
+    <view class="del-box" catchtap="noop">
+      <view class="del-title">确认注销账号</view>
+      <view class="del-desc">注销后，评估记录、客服消息、头像等数据将被永久删除，无法恢复。</view>
+
+      <view class="del-field" wx:if="{{isAccountUser}}">
+        <text class="del-label">账号密码</text>
+        <input class="del-input" password value="{{deletePassword}}" placeholder="请输入登录密码" bindinput="onDeletePasswordInput" />
+      </view>
+
+      <view class="del-field" wx:else>
+        <text class="del-label">确认文字</text>
+        <input class="del-input" value="{{deleteConfirmText}}" placeholder="请输入：注销" bindinput="onDeleteConfirmInput" />
+      </view>
+
+      <view class="del-actions">
+        <button class="del-cancel" bindtap="closeDeleteModal">取消</button>
+        <button class="del-confirm" bindtap="submitDeleteAccount">确认注销</button>
+      </view>
+    </view>
+  </view>
 </view>
