@@ -146,7 +146,7 @@ Page({
   },
 
   goReminder() {
-    wx.showToast({ title: '复测提醒即将上线', icon: 'none' });
+    wx.navigateTo({ url: '/pages/reminder/reminder' });
   },
 
   onShareAppMessage() {

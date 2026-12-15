@@ -1,64 +1,46 @@
-<scroll-view scroll-y class="doc-page">
-  <view class="doc-title">健康知识</view>
-  <view class="doc-meta">内容调整中</view>
-
-  <view class="coming-card">
-    <view class="coming-icon">知</view>
-    <view class="coming-title">该功能即将优化</view>
-    <view class="coming-desc">健康知识板块正在升级调整，后续将提供更完善的内容，敬请期待。</view>
+<view class="health-article">
+  <view class="hero"><view class="title">脑卒中健康知识</view><view>识别症状、及时救治与日常预防</view></view>
+  <view class="urgent">突然口角歪斜、单侧肢体无力或言语不清，请立即拨打 120。</view>
+  <view class="section">
+    <view class="heading">一、认识脑卒中</view>
+    <view class="paragraph">脑卒中俗称中风，是脑血管突然堵塞或破裂，引起脑组织损伤的急性疾病。它具有高发病率、高致残率、高死亡率、高复发率和高经济负担的特点。</view>
+    <view class="paragraph"><text class="label">缺血性脑卒中（脑梗死）　</text>脑血管堵塞使脑组织缺血缺氧，是最常见的类型。</view>
+    <view class="paragraph"><text class="label">出血性脑卒中　</text>包括脑出血和蛛网膜下腔出血。高血压和动脉瘤破裂是相关原因。</view>
   </view>
-
-  <!-- ==========
-
-  <view class="doc-meta">脑卒中预防与识别</view>
-
-  <view class="doc-section">一、FAST：快速识别中风</view>
-  <view class="fast-grid">
-    <view class="fast-item">
-      <view class="fast-letter">F</view>
-      <view class="fast-title">Face 面部</view>
-      <view class="fast-desc">让患者微笑，看是否口角歪斜</view>
-    </view>
-    <view class="fast-item">
-      <view class="fast-letter">A</view>
-      <view class="fast-title">Arm 手臂</view>
-      <view class="fast-desc">让患者平举双臂，看是否一侧无力</view>
-    </view>
-    <view class="fast-item">
-      <view class="fast-letter">S</view>
-      <view class="fast-title">Speech 语言</view>
-      <view class="fast-desc">让患者说一句话，看是否含糊不清</view>
-    </view>
-    <view class="fast-item">
-      <view class="fast-letter">T</view>
-      <view class="fast-title">Time 时间</view>
-      <view class="fast-desc">出现任何一项，立即拨打 120</view>
-    </view>
+  <view class="section">
+    <view class="heading">二、快速识别</view>
+    <view class="paragraph"><text class="label">中风 120　</text>看 1 张脸，是否口角歪斜；查 2 只胳膊，平举时是否一侧无力或下垂；聆听讲话，是否含糊、表达困难或听不懂话。</view>
+    <view class="paragraph"><text class="label">B · 平衡　</text>突然走路不稳，失去平衡或协调能力。</view>
+    <view class="paragraph"><text class="label">E · 眼睛　</text>突然视物模糊、重影或单眼、双眼看不清。</view>
+    <view class="paragraph"><text class="label">F · 面部　</text>微笑时一侧嘴角下垂。</view>
+    <view class="paragraph"><text class="label">A · 手臂　</text>单侧手臂或腿突然无力、麻木。</view>
+    <view class="paragraph"><text class="label">S · 言语　</text>突然说话含糊、无法说话或理解困难。</view>
+    <view class="paragraph"><text class="label">T · 时间　</text>出现任一项警示症状，立即拨打 120，记录症状出现时间；若不清楚，记录最后一次确认正常的时间。</view>
   </view>
-  <view class="doc-p">时间就是生命。越早到有卒中救治能力的医院，治疗效果越好。</view>
-
-  <view class="doc-section">二、预防要点</view>
-  <view class="doc-p">1. 控制血压：高血压是脑卒中最重要的危险因素，遵医嘱服药，定期监测。</view>
-  <view class="doc-p">2. 控制血糖和血脂：定期体检，发现异常及时就医。</view>
-  <view class="doc-p">3. 戒烟限酒：吸烟和过量饮酒都会增加脑卒中风险。</view>
-  <view class="doc-p">4. 健康饮食：少盐、少油、少糖，多吃蔬菜水果和全谷物。</view>
-  <view class="doc-p">5. 规律运动：每周至少 150 分钟中等强度运动，量力而行。</view>
-  <view class="doc-p">6. 控制体重，保持规律作息，避免长期熬夜和情绪激动。</view>
-
-  <view class="doc-section">三、饮食建议</view>
-  <view class="doc-p">每天食盐摄入建议不超过 5 克，少吃咸菜、腌制品和加工食品。</view>
-  <view class="doc-p">少吃肥肉、油炸食品，选择鱼、禽、豆制品等优质蛋白。</view>
-  <view class="doc-p">每天吃够蔬菜水果，主食适当增加粗粮。</view>
-
-  <view class="doc-section">四、运动建议</view>
-  <view class="doc-p">40岁以下：每周150分钟中等强度运动（或75分钟高强度），每次30—40分钟；每坐1小时起身活动；新手从10—15分钟起步。</view>
-  <view class="doc-p">40-60 岁：快走、慢跑、游泳、骑车等，每周 5 天，每天 30 分钟左右。</view>
-  <view class="doc-p">60-80 岁：散步、太极拳、八段锦等，以身体舒适为度，注意防跌倒。</view>
-  <view class="doc-p">80 岁以上：在家人陪同下进行低强度活动，避免剧烈运动。</view>
-
-  <view class="doc-section">五、何时就医</view>
-  <view class="doc-p">如果出现突然口角歪斜、单侧肢体无力、言语不清、视物模糊、剧烈头痛、行走不稳等症状，请立即拨打 120，不要等待症状自行缓解。</view>
-
-  <view class="doc-p" style="margin-top: 28rpx; color: #9ca3af; font-size: 24rpx;">本内容仅供健康科普，不能替代专业医生诊断。</view>
-  ========== -->
-</scroll-view>
+  <view class="section">
+    <view class="heading">三、黄金救治时间与现场急救</view>
+    <view class="paragraph"><text class="label">治疗时间窗　</text>符合条件的缺血性卒中患者通常应尽早在发病 4.5 小时内接受静脉溶栓。大血管闭塞患者可经评估在 6 小时内取栓，部分患者经影像评估可延至 24 小时内。是否适合治疗由医生判断。</view>
+    <view class="paragraph"><text class="label">等待救护车　</text>让患者保持安静，避免不必要的搬动和晃动。观察意识与呼吸，告知 120 调度员是否出现呕吐、意识不清或呼吸异常，并按指导处理。</view>
+    <view class="paragraph"><text class="label">急救禁忌　</text>不要等待症状自行好转，不要喂水、喂食或自行给降压药、阿司匹林，也不要指尖放血或掐人中。</view>
+  </view>
+  <view class="section">
+    <view class="heading">四、危险因素与日常预防</view>
+    <view class="paragraph"><text class="label">危险因素　</text>年龄、遗传等难以改变，血压、血糖、血脂、吸烟等因素可以及早干预。</view>
+    <view class="paragraph"><text class="label">慢病管理　</text>定期测量血压、血糖和血脂。高血压患者可在家监测血压，糖尿病患者可按医嘱监测糖化血红蛋白，血脂异常者按医生建议复查并管理 LDL-C。房颤患者请由医生评估是否需要抗凝。</view>
+    <view class="paragraph"><text class="label">合理膳食　</text>多吃全谷物和新鲜蔬果，适量摄入奶类。成人每天食盐建议不超过 5 克，减少高糖、高脂食物及含糖饮料。</view>
+    <view class="paragraph"><text class="label">适量运动　</text>减少久坐，身体条件允许的成人可每周累计至少 150 分钟中等强度活动，如快走、游泳或骑行，搭配适合自己的力量训练。</view>
+    <view class="paragraph"><text class="label">生活习惯　</text>戒烟并远离二手烟，少喝酒或不喝酒，保持健康体重和规律作息。</view>
+  </view>
+  <view class="section">
+    <view class="heading">五、常见认知误区</view>
+    <view class="paragraph"><text class="label">定期输液能预防脑卒中？　</text>没有依据支持用季节性输液预防卒中。长期管理血压、血糖、血脂和生活习惯更重要。</view>
+    <view class="paragraph"><text class="label">只有老年人才会中风？　</text>中青年也可能发生脑卒中，尤其要重视吸烟、高血压、肥胖等危险因素。</view>
+    <view class="paragraph"><text class="label">中风后必须一直卧床？　</text>长期卧床可能增加肌肉萎缩、血栓和肺炎风险。病情稳定后，由专业人员评估并指导循序渐进的康复。</view>
+    <view class="paragraph"><text class="label">指标正常就能停药？　</text>不要自行停用降压药或调脂药，是否调整由医生评估。</view>
+  </view>
+  <view class="section references">
+    <view class="heading">参考资料</view>
+    <view>《中国脑卒中防治指导规范（2021年版）》；《中国急性缺血性卒中诊治指南2023》。</view>
+    <view class="paragraph">本栏目仅供健康科普参考，不能替代专业医生的诊断与治疗建议。如遇突发疑似卒中症状，请立即拨打 120。</view>
+  </view>
+</view>

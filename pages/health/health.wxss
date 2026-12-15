@@ -1,84 +1,9 @@
-@import "../agreement/agreement.wxss";
-
-.coming-card {
-  margin-top: 40rpx;
-  background: #fff;
-  border-radius: 20rpx;
-  padding: 60rpx 40rpx;
-  text-align: center;
-  box-shadow: 0 6rpx 24rpx rgba(15, 23, 42, 0.04);
-}
-
-.coming-icon {
-  width: 96rpx;
-  height: 96rpx;
-  line-height: 96rpx;
-  margin: 0 auto 24rpx;
-  border-radius: 50%;
-  background: #eff6ff;
-  color: #2F80ED;
-  font-size: 38rpx;
-  font-weight: 600;
-}
-
-.coming-title {
-  font-size: 32rpx;
-  font-weight: 600;
-  color: #1f2937;
-}
-
-.coming-desc {
-  margin-top: 14rpx;
-  font-size: 26rpx;
-  color: #6b7280;
-  line-height: 1.7;
-}
-
-.coming-tip {
-  margin-top: 32rpx;
-  text-align: center;
-  font-size: 24rpx;
-  color: #9ca3af;
-}
-
-.health-page {
-  height: auto;
-  min-height: 100vh;
-  padding-bottom: 80rpx;
-}
-
-.fast-grid {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  margin: 20rpx 0 24rpx;
-}
-
-.fast-item {
-  width: 48%;
-  margin-bottom: 16rpx;
-  box-sizing: border-box;
-  background: #fff7ed;
-  border-radius: 16rpx;
-  padding: 22rpx;
-}
-
-.fast-letter {
-  font-size: 40rpx;
-  font-weight: 700;
-  color: #ED6C02;
-}
-
-.fast-title {
-  margin: 6rpx 0;
-  font-size: 26rpx;
-  font-weight: 600;
-  color: #1f2937;
-}
-
-.fast-desc {
-  font-size: 22rpx;
-  color: #6b7280;
-  line-height: 1.55;
-}
-
+.health-article { padding: 28rpx; background: #f4f7fb; color: #243449; font-size: 29rpx; line-height: 1.75; }
+.hero { padding: 12rpx 4rpx 24rpx; color: #405570; }
+.title { font-size: 44rpx; font-weight: 700; color: #162942; }
+.urgent { padding: 22rpx 26rpx; border-radius: 16rpx; background: #fff1ef; color: #a32d24; font-weight: 600; }
+.section { margin-top: 22rpx; padding: 24rpx 28rpx; border-radius: 18rpx; background: #fff; }
+.heading { color: #174d85; font-size: 34rpx; font-weight: 700; }
+.paragraph { margin-top: 16rpx; }
+.label { color: #163756; font-weight: 600; }
+.references { color: #506078; font-size: 26rpx; }

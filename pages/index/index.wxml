@@ -44,8 +44,8 @@
     <view class="coming-row" bindtap="goHealth">
       <view class="coming-dot"></view>
       <view class="coming-info">
-        <view class="coming-name">内容即将优化上线</view>
-        <view class="coming-desc">正在完善内容，敬请期待</view>
+        <view class="coming-name">脑卒中识别与预防</view>
+        <view class="coming-desc">了解中风 120、BE FAST 和日常预防要点</view>
       </view>
     </view>
   </view>

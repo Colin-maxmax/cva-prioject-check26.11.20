@@ -8,6 +8,7 @@
       "pages/index/index",
       "pages/report/report",
       "pages/my/my",
+      "pages/reminder/reminder",
       "pages/hospitals/hospitals",
       "pages/assessment/assessment",
       "pages/result/result",

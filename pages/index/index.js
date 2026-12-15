@@ -35,7 +35,7 @@ const NOTICES = [
   {
     icon: '知',
     tone: 'teal',
-    text: '健康知识、急救指南板块正在优化，即将上线，敬请期待',
+    text: '健康知识已更新，查看脑卒中识别、急救与预防要点',
     action: 'none'
   }
 ];

@@ -55,7 +55,6 @@
     <view class="row" bindtap="goReminder">
       <view class="row-icon orange">铃</view>
       <view class="row-label">复测提醒</view>
-      <view class="tag">即将上线</view>
       <view class="chevron">›</view>
     </view>
   </view>

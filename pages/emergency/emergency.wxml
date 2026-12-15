@@ -1,40 +1,39 @@
-<scroll-view scroll-y class="doc-page">
-  <view class="doc-title">急救指南</view>
-  <view class="doc-meta">内容调整中</view>
-
-  <view class="coming-card">
-    <view class="coming-icon">急</view>
-    <view class="coming-title">该功能即将优化</view>
-    <view class="coming-desc">急救指南板块正在升级调整，后续将提供更完善的内容，敬请期待。</view>
+<view class="health-article">
+  <view class="hero"><view class="title">脑卒中急救指南</view></view>
+  <view class="urgent">疑似脑卒中，请立即拨打 120。</view>
+  <view class="section">
+    <view class="heading">一、疑似卒中，立即拨打 120</view>
+    <view class="paragraph">突然口角歪斜、单侧肢体无力或言语不清时，立即拨打 120。优先等待救护车，听从调度安排，由急救人员判断送往哪家医院。</view>
+    <view class="paragraph">越早就医越好。符合条件的缺血性卒中患者通常可在发病 4.5 小时内接受静脉溶栓；部分大血管闭塞患者经专业评估，可在发病 24 小时内接受取栓。具体能否治疗由医生判断。</view>
   </view>
-
-  <view class="coming-tip">如遇紧急情况，请立即拨打 120。</view>
-
-  <!--=========
-       
-
-  <view class="emergency-header">
-    <view class="emergency-badge">急救科普</view>
-    <view class="emergency-title">中风急救指南</view>
-    <view class="emergency-sub">时间就是生命。出现中风症状，立即拨打 120。</view>
+  <view class="section">
+    <view class="heading">二、拨打 120 时说清四件事</view>
+    <view class="paragraph">1. 报地址：说清区、街道、小区、门牌、单元和楼层，补充明显地标。</view>
+    <view class="paragraph">2. 报病情：说明主要症状、意识和呼吸情况，以及症状开始时间。若醒来才发现异常，告知最后一次确认正常的时间。</view>
+    <view class="paragraph">3. 保持联络：可开免提，按调度员指导操作；通话结束后保持手机畅通。</view>
+    <view class="paragraph">4. 准备接车：如有同行者，可分工接应并清理通道。独自在家时，若能安全开门，可提前解锁；行动困难时，告知调度员并联系邻居或物业。</view>
   </view>
-
-  <view class="card">
-    <view class="step-head">
-      <view class="mnemonic-title">“中风120”口诀：出现任意一项，立即启动急救</view>
-    </view>
-    <view class="mnemonic-item">
-      <view class="mnemonic-num">1</view>
-      <view class="mnemonic-body">
-        <view class="mnemonic-name">看一张脸</view>
-        <view class="mnemonic-desc">让患者微笑或龇牙，看口角是否歪斜、面部是否不对称。</view>
-      </view>
-    </view>
-    <view class="mnemonic-item">
-      <view class="mnemonic-num">2</view>
-      【待补：此处原有「查两只胳膊」内容，原文件未保留，恢复时补回】
-    </view>
-    【待补：第 0 步「聆听语言」及其后的急救步骤、注意事项、送医提示】
+  <view class="section">
+    <view class="heading">三、等待救护车时怎么做</view>
+    <view class="paragraph">意识清醒：让患者就地休息，避免自行起身走动，持续观察意识和呼吸。</view>
+    <view class="paragraph">意识不清但呼吸正常，或出现呕吐：立即告知调度员，在指导下协助侧卧并保持气道通畅。不要盲目把手伸进口中。</view>
+    <view class="paragraph">无反应且没有正常呼吸（包括仅有喘息）：立即按 120 调度员指导开始胸外按压。若现场有 AED，请人取来，开机并遵循语音提示。</view>
   </view>
-  ========== -->
-</scroll-view>
+  <view class="section">
+    <view class="heading">四、现场急救五不要</view>
+    <view class="paragraph">不要观望，即使症状短暂缓解也要立即就医。</view>
+    <view class="paragraph">不要喂水、喂食或自行给药，包括降压药和阿司匹林。</view>
+    <view class="paragraph">不要随意搬动或摇晃患者，确需移动时听从调度指导。</view>
+    <view class="paragraph">不要指尖放血、掐人中或使用其他偏方。</view>
+    <view class="paragraph">不要漏报行程变化。如已派车但因特殊原因改变安排，请及时联系 120。</view>
+  </view>
+  <view class="section">
+    <view class="heading">五、随行就医清单</view>
+    <view class="paragraph">如能随手取得，可带上身份证、医保凭证、既往病历及当前用药清单或药盒照片。主动告知是否正在服用抗凝药。</view>
+    <view class="paragraph">记录症状首次出现时间或最后一次确认正常的时间。不要因寻找证件、病历或药物延误出发。</view>
+  </view>
+  <view class="section references">
+    <view>参考资料：《中国脑卒中防治指导规范（2021年版）》《中国急性缺血性卒中诊治指南2023》。</view>
+    <view class="paragraph">本页仅供急救科普，现场处置请听从 120 调度员和急救人员指导。</view>
+  </view>
+</view>

@@ -1,0 +1,12 @@
+.reminder { padding: 28rpx; }
+.field {
+  display: flex;
+  justify-content: space-between;
+  padding: 28rpx;
+  margin-bottom: 16rpx;
+  border-radius: 16rpx;
+  background: #fff;
+  color: #17243a;
+}
+.add { margin-top: 28rpx; background: #3564c8; color: #fff; }
+.hint { margin-top: 20rpx; color: #526079; font-size: 26rpx; line-height: 1.6; }

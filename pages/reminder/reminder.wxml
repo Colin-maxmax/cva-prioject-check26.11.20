@@ -1,0 +1,10 @@
+<view class="reminder">
+  <picker mode="date" value="{{date}}" start="{{today}}" bindchange="changeDate">
+    <view class="field"><text>复测日期</text><text>{{date}} ›</text></view>
+  </picker>
+  <picker mode="time" value="{{time}}" bindchange="changeTime">
+    <view class="field"><text>提醒时间</text><text>{{time}} ›</text></view>
+  </picker>
+  <button class="add" bindtap="addReminder" loading="{{saving}}" disabled="{{saving}}">添加到手机日历</button>
+  <view class="hint">添加后由手机日历在所选时间提醒。可在日历中修改或删除，请确保日历通知已开启。</view>
+</view>
