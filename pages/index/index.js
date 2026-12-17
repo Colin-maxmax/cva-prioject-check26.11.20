@@ -17,7 +17,7 @@ const NOTICES = [
   {
     icon: '智',
     tone: 'blue',
-    text: '健康助手：功能优化中，即将上线，敬请期待',
+    text: '健康助手：有健康方面的疑问，可以随时问我',
     action: 'ai'
   },
   {
