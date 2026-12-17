@@ -1,45 +1,83 @@
 page {
-  background: #f5f7fa;
+  background: #eef3fb;
 }
 
 .home-page {
   min-height: 100vh;
-  padding-bottom: 50rpx;
+  padding-bottom: 60rpx;
   box-sizing: border-box;
+  background:
+    radial-gradient(circle at 100% 0, rgba(47, 128, 237, 0.10), transparent 42%),
+    linear-gradient(180deg, #e9f2fd 0%, #f6f9fd 300rpx, #f2f6fb 100%);
 }
 
+/* ---------- 顶部头图 ---------- */
 .hero {
-  background: linear-gradient(135deg, #2F80ED, #4F9DFF);
-  padding: 70rpx 40rpx 90rpx;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1E5FD0 0%, #3B8CFF 55%, #56B4FF 100%);
+  padding: 76rpx 40rpx 118rpx;
   color: #fff;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  right: -90rpx;
+  top: -80rpx;
+  width: 320rpx;
+  height: 320rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.10);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  left: -70rpx;
+  bottom: -110rpx;
+  width: 260rpx;
+  height: 260rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.hero-greeting,
+.hero-title,
+.hero-desc {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-greeting {
   font-size: 26rpx;
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(255, 255, 255, 0.86);
   margin-bottom: 18rpx;
+  letter-spacing: 1rpx;
 }
 
 .hero-title {
-  font-size: 44rpx;
+  font-size: 48rpx;
   font-weight: 700;
   line-height: 1.35;
+  letter-spacing: 1rpx;
 }
 
 .hero-desc {
-  margin-top: 14rpx;
+  margin-top: 16rpx;
   font-size: 26rpx;
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(255, 255, 255, 0.86);
   line-height: 1.6;
 }
 
+/* ---------- 快捷入口 ---------- */
 .quick-grid {
-  margin: -54rpx 32rpx 0;
+  margin: -66rpx 32rpx 0;
   background: #fff;
-  border-radius: 22rpx;
-  padding: 30rpx 12rpx;
+  border-radius: 28rpx;
+  padding: 30rpx 8rpx 24rpx;
   display: flex;
-  box-shadow: 0 10rpx 30rpx rgba(15, 23, 42, 0.08);
+  box-shadow: 0 16rpx 38rpx rgba(30, 64, 120, 0.12);
   position: relative;
   z-index: 2;
 }
@@ -54,10 +92,10 @@ page {
 .quick-icon {
   width: 88rpx;
   height: 88rpx;
-  border-radius: 50%;
+  border-radius: 28rpx;
   color: #fff;
   font-size: 34rpx;
-  font-weight: 600;
+  font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -69,17 +107,24 @@ page {
 .orange { background: #F59E0B; }
 .red { background: #EF4444; }
 
+.quick-icon.blue { background: linear-gradient(135deg, #2F80ED, #5AA0FF); box-shadow: 0 8rpx 18rpx rgba(47, 128, 237, 0.28); }
+.quick-icon.teal { background: linear-gradient(135deg, #0E9F6E, #3BC08B); box-shadow: 0 8rpx 18rpx rgba(14, 159, 110, 0.26); }
+.quick-icon.orange { background: linear-gradient(135deg, #F59E0B, #FBBF24); box-shadow: 0 8rpx 18rpx rgba(245, 158, 11, 0.28); }
+.quick-icon.red { background: linear-gradient(135deg, #EF4444, #F87171); box-shadow: 0 8rpx 18rpx rgba(239, 68, 68, 0.26); }
+
 .quick-label {
   font-size: 24rpx;
   color: #374151;
 }
 
+/* ---------- 卡片 ---------- */
 .card {
-  margin: 28rpx 32rpx 0;
+  margin: 26rpx 32rpx 0;
   background: #fff;
-  border-radius: 22rpx;
-  padding: 28rpx;
-  box-shadow: 0 6rpx 24rpx rgba(15, 23, 42, 0.04);
+  border-radius: 26rpx;
+  padding: 30rpx 28rpx;
+  border: 1rpx solid #eaf1fb;
+  box-shadow: 0 10rpx 28rpx rgba(30, 64, 120, 0.06);
 }
 
 .card-head {
@@ -91,8 +136,8 @@ page {
 
 .card-title {
   font-size: 30rpx;
-  font-weight: 600;
-  color: #1f2937;
+  font-weight: 700;
+  color: #16324f;
 }
 
 .head-actions {
@@ -139,25 +184,28 @@ page {
   padding: 10rpx 0;
 }
 
+/* ---------- 公告条 ---------- */
 .notice {
   margin: 24rpx 32rpx 0;
-  background: #fff8e1;
-  border-radius: 14rpx;
-  padding: 18rpx 22rpx;
+  background: #fffaf0;
+  border: 1rpx solid #f7e6bf;
+  border-radius: 20rpx;
+  padding: 20rpx 22rpx;
   display: flex;
   align-items: center;
+  box-shadow: 0 6rpx 18rpx rgba(245, 158, 11, 0.08);
 }
 
 .notice-icon {
-  width: 36rpx;
-  height: 36rpx;
+  width: 40rpx;
+  height: 40rpx;
   border-radius: 50%;
   background: #F59E0B;
   color: #fff;
   font-size: 22rpx;
   font-weight: 700;
   text-align: center;
-  line-height: 36rpx;
+  line-height: 40rpx;
   margin-right: 14rpx;
   flex-shrink: 0;
 }
@@ -182,10 +230,20 @@ page {
   font-size: 30rpx;
 }
 
+/* ---------- 健康知识卡片 ---------- */
 .coming-row {
   display: flex;
   align-items: flex-start;
-  padding: 16rpx 0;
+  padding: 8rpx 0 4rpx;
+}
+
+.coming-row::after {
+  content: '›';
+  align-self: center;
+  margin-left: 12rpx;
+  color: #cbd5e1;
+  font-size: 34rpx;
+  line-height: 1;
 }
 
 .coming-dot {
@@ -197,10 +255,16 @@ page {
   flex-shrink: 0;
 }
 
+.coming-info {
+  flex: 1;
+  min-width: 0;
+}
+
 .coming-name {
   font-size: 28rpx;
   color: #1f2937;
   line-height: 1.5;
+  font-weight: 500;
 }
 
 .coming-desc {
@@ -211,9 +275,10 @@ page {
 
 .faq-link {
   text-align: center;
-  color: #6b7280;
+  color: #2F80ED;
   font-size: 26rpx;
-  margin-top: 30rpx;
+  font-weight: 500;
+  margin-top: 36rpx;
 }
 
 .home-disclaimer {
@@ -221,5 +286,5 @@ page {
   color: #9ca3af;
   font-size: 24rpx;
   line-height: 1.6;
-  margin: 30rpx 40rpx 0;
+  margin: 28rpx 40rpx 0;
 }

@@ -1,1 +1,17 @@
 @import "../health/health.wxss";
+
+/* 急救页：红色系，与红色导航栏呼应 */
+.hero {
+  background: linear-gradient(135deg, #B71C1C 0%, #D32F2F 55%, #F0655C 100%);
+  box-shadow: 0 16rpx 40rpx rgba(183, 28, 28, 0.28);
+}
+
+.hero::before {
+  content: '120';
+  right: 26rpx;
+  margin-top: -70rpx;
+  font-size: 130rpx;
+  line-height: 140rpx;
+  letter-spacing: 2rpx;
+  color: rgba(255, 255, 255, 0.16);
+}

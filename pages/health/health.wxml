@@ -1,6 +1,8 @@
 <view class="health-article">
   <view class="hero"><view class="title">脑卒中健康知识</view><view>识别症状、及时救治与日常预防</view></view>
+  <!-- 提示条暂时不展示，需要时取消注释即可
   <view class="urgent">突然口角歪斜、单侧肢体无力或言语不清，请立即拨打 120。</view>
+  -->
   <view class="section">
     <view class="heading">一、认识脑卒中</view>
     <view class="paragraph">脑卒中俗称中风，是脑血管突然堵塞或破裂，引起脑组织损伤的急性疾病。它具有高发病率、高致残率、高死亡率、高复发率和高经济负担的特点。</view>

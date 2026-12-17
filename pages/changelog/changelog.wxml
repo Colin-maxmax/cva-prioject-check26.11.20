@@ -5,7 +5,7 @@
   <view class="version-item patch">
     <view class="version-head">
       <text class="version-badge">v2.6.2</text>
-      <text class="type-badge">功能更新</text>
+      <text class="type-badge">修订补丁</text>
       <text class="version-date">2026-12-15</text>
     </view>
     <view class="version-line">· 新增「复测提醒」，选择日期和时间后可添加到手机日历，由系统日历到点提醒</view>
