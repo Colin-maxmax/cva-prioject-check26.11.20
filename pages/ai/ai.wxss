@@ -1,5 +1,37 @@
-page {
-  background: #f5f7fa;
+@import "../agreement/agreement.wxss";
+
+.coming-card {
+  margin-top: 40rpx;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 60rpx 40rpx;
+  text-align: center;
+  box-shadow: 0 6rpx 24rpx rgba(15, 23, 42, 0.04);
+}
+
+.coming-icon {
+  width: 96rpx;
+  height: 96rpx;
+  line-height: 96rpx;
+  margin: 0 auto 24rpx;
+  border-radius: 50%;
+  background: #eff6ff;
+  color: #2F80ED;
+  font-size: 38rpx;
+  font-weight: 600;
+}
+
+.coming-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.coming-desc {
+  margin-top: 14rpx;
+  font-size: 26rpx;
+  color: #6b7280;
+  line-height: 1.7;
 }
 
 .ai-page {

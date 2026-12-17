@@ -15,7 +15,7 @@ Page({
     high: 0,
     lastDate: '--',
     supportUnread: 0,
-    version: '2.6.1',
+    version: '2.6.2',
     showDeleteModal: false,
     isAccountUser: false,
     deletePassword: '',

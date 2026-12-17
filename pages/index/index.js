@@ -5,7 +5,7 @@ const NOTICES = [
   {
     icon: '公',
     tone: 'blue',
-    text: '版本更新：卒防智控 v2.6.1 已上线，优化记录加载与填写体验',
+    text: '版本更新：卒防智控 v2.6.2 已上线，新增复测提醒与健康知识',
     action: 'changelog'
   },
   {
@@ -17,7 +17,7 @@ const NOTICES = [
   {
     icon: '智',
     tone: 'blue',
-    text: '健康助手：有健康方面的疑问，可以随时问我',
+    text: '健康助手：功能优化中，即将上线，敬请期待',
     action: 'ai'
   },
   {
