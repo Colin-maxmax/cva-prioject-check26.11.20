@@ -38,13 +38,8 @@
     <view class="card">
       <view class="section-title">风险趋势</view>
       <view wx:if="{{hasTrend}}">
-        <view class="trend-row" wx:for="{{trend}}" wx:key="id">
-          <text class="trend-date">{{item.date}}</text>
-          <view class="trend-track">
-            <view class="trend-fill {{item.widthClass}} {{item.colorClass}}"></view>
-          </view>
-          <text class="trend-score {{item.colorClass}}">{{item.prob}}%</text>
-        </view>
+        <view class="trend-caption">最近 {{trend.length}} 次有效评估 · 从左到右按时间排列</view>
+        <canvas class="trend-canvas" canvas-id="riskTrend"></canvas>
       </view>
       <view wx:else class="muted">再做一次评估后，这里会显示风险变化趋势。</view>
     </view>

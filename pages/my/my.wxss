@@ -464,3 +464,5 @@ page {
   font-size: 22rpx;
   margin-top: 10rpx;
 }
+
+page::after { content: ""; display: block; height: calc(101rpx + env(safe-area-inset-bottom)); }

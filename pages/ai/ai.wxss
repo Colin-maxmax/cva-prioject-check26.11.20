@@ -371,3 +371,5 @@ page {
   color: #fff;
   background: #2F80ED;
 }
+
+page::after { content: ""; display: block; height: calc(101rpx + env(safe-area-inset-bottom)); }

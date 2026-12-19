@@ -13,6 +13,8 @@ Page({
   },
 
   onShow() {
+    const tabBar = this.getTabBar && this.getTabBar();
+    if (tabBar) tabBar.sync();
     this.loadReport();
   },
 
@@ -73,20 +75,11 @@ Page({
     }
 
     const latest = items[0];
-    const trend = items.slice(0, 7).reverse().map((item) => {
-      const prob = Number(item.probability) || 0;
-      const bucket = Math.min(100, Math.max(10, Math.round(prob / 10) * 10));
-      let colorClass = 'default';
-      if (item.riskLevel === '高风险') colorClass = 'high';
-      else if (item.riskLevel === '中风险') colorClass = 'medium';
-      else if (item.riskLevel === '低风险') colorClass = 'low';
-      return {
-        id: item.id,
-        date: formatDate(item.date).slice(5, 10),
-        prob,
-        widthClass: 'w' + bucket,
-        colorClass
-      };
+    const trend = items.slice(0, 7).reverse().flatMap(item => {
+      const raw = item.probability;
+      const prob = Number(raw);
+      if (raw == null || String(raw).trim() === '' || !Number.isFinite(prob) || prob < 0 || prob > 100) return [];
+      return [{ date: item.dateShort.slice(5), prob }];
     });
 
     this.setData({
@@ -96,7 +89,54 @@ Page({
       advice: this.adviceFor(latest.riskLevel),
       trend,
       hasTrend: trend.length > 1
-    });
+    }, () => { if (this.data.hasTrend) this.drawTrend(); });
+  },
+
+  drawTrend() {
+    wx.createSelectorQuery().select('.trend-canvas').boundingClientRect(rect => {
+      const trend = this.data.trend;
+      if (!rect || trend.length < 2) return;
+      const ctx = wx.createCanvasContext('riskTrend', this);
+      const left = 40, right = rect.width - 20, top = 24, bottom = rect.height - 30;
+      if (right <= left || bottom <= top) return;
+      const yFor = value => bottom - value / 100 * (bottom - top);
+      ctx.setFontSize(10);
+      ctx.setFillStyle('#526079');
+      ctx.setTextAlign('right');
+      for (const tick of [0, 25, 50, 75, 100]) {
+        const y = yFor(tick);
+        ctx.fillText(tick + '%', left - 6, y + 4);
+        ctx.setStrokeStyle('#e1e9f4');
+        ctx.beginPath();
+        ctx.moveTo(left, y);
+        ctx.lineTo(right, y);
+        ctx.stroke();
+      }
+
+      const points = trend.map((item, index) => ({
+        ...item,
+        x: left + index * (right - left) / (trend.length - 1),
+        y: yFor(item.prob)
+      }));
+      ctx.setStrokeStyle('#3269cc');
+      ctx.setLineWidth(2);
+      ctx.beginPath();
+      points.forEach(({ x, y }, index) => index ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
+      ctx.stroke();
+
+      ctx.setTextAlign('center');
+      ctx.setFillStyle('#2454a6');
+      points.forEach(({ x, y, date, prob }, index) => {
+        ctx.beginPath();
+        ctx.arc(x, y, 3.5, 0, 2 * Math.PI);
+        ctx.fill();
+        ctx.fillText(prob + '%', x, y - 9);
+        if (points.length <= 4 || index === 0 || index === points.length - 1) {
+          ctx.fillText(date || '—', x, bottom + 18);
+        }
+      });
+      ctx.draw();
+    }).exec();
   },
 
   goAssessment() {

@@ -11,6 +11,13 @@
   </view>
   <view class="section">
     <view class="heading">二、快速识别</view>
+    <image class="recognition-photo" src="/pages/emergency/tutorial.jpg" mode="widthFix" lazy-load aria-label="卒中科普视频画面" />
+    <view class="photo-credit">卒中科普视频画面 · 央视频</view>
+    <view class="recognition-steps">
+      <view><text>1</text>看一张脸</view>
+      <view><text>2</text>查两只胳膊</view>
+      <view><text>0</text>聆听讲话</view>
+    </view>
     <view class="paragraph"><text class="label">中风 120　</text>看 1 张脸，是否口角歪斜；查 2 只胳膊，平举时是否一侧无力或下垂；聆听讲话，是否含糊、表达困难或听不懂话。</view>
     <view class="paragraph"><text class="label">B · 平衡　</text>突然走路不稳，失去平衡或协调能力。</view>
     <view class="paragraph"><text class="label">E · 眼睛　</text>突然视物模糊、重影或单眼、双眼看不清。</view>

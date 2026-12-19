@@ -7,7 +7,7 @@ page {
   padding: 28rpx 28rpx 80rpx;
   box-sizing: border-box;
   color: #243449;
-  font-size: 29rpx;
+  font-size: 34rpx;
   line-height: 1.8;
   background:
     radial-gradient(circle at 100% 0, rgba(47, 128, 237, 0.14), transparent 46%),
@@ -54,7 +54,7 @@ page {
 .hero .title {
   position: relative;
   z-index: 1;
-  font-size: 48rpx;
+  font-size: 52rpx;
   font-weight: 700;
   color: #fff;
   letter-spacing: 2rpx;
@@ -65,7 +65,7 @@ page {
   position: relative;
   z-index: 1;
   margin-top: 14rpx;
-  font-size: 26rpx;
+  font-size: 30rpx;
   color: rgba(255, 255, 255, 0.88);
   letter-spacing: 1rpx;
 }
@@ -96,7 +96,7 @@ page {
   border-radius: 50%;
   background: #fff;
   color: #E53935;
-  font-size: 30rpx;
+  font-size: 34rpx;
   font-weight: 800;
   box-shadow: 0 4rpx 10rpx rgba(0, 0, 0, 0.12);
 }
@@ -115,7 +115,7 @@ page {
 .heading {
   display: flex;
   align-items: center;
-  font-size: 34rpx;
+  font-size: 38rpx;
   font-weight: 700;
   color: #123f73;
   line-height: 1.45;
@@ -145,7 +145,7 @@ page {
   border-radius: 10rpx;
   background: #eaf3ff;
   color: #1d4ed8;
-  font-size: 26rpx;
+  font-size: 30rpx;
   font-weight: 700;
   line-height: 1.6;
 }
@@ -159,13 +159,13 @@ page {
   border: 1rpx dashed #cfdcf2;
   box-shadow: none;
   color: #506078;
-  font-size: 25rpx;
+  font-size: 30rpx;
   line-height: 1.75;
 }
 
 .references .heading {
   margin-bottom: 12rpx;
-  font-size: 30rpx;
+  font-size: 34rpx;
   color: #5b7292;
 }
 
@@ -179,3 +179,9 @@ page {
   margin-top: 14rpx;
   color: #64748b;
 }
+
+.recognition-photo { display: block; width: 100%; margin-top: 20rpx; border-radius: 16rpx; }
+.photo-credit { margin-top: 8rpx; color: #526079; font-size: 28rpx; }
+.recognition-steps { display: flex; gap: 10rpx; margin-top: 20rpx; }
+.recognition-steps view { flex: 1; padding: 12rpx 4rpx; background: #edf4ff; border-radius: 12rpx; text-align: center; font-size: 28rpx; }
+.recognition-steps text { display: block; font-size: 42rpx; font-weight: 700; color: #2454a6; }

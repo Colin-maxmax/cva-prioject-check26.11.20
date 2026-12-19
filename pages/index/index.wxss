@@ -113,7 +113,7 @@ page {
 .quick-icon.red { background: linear-gradient(135deg, #EF4444, #F87171); box-shadow: 0 8rpx 18rpx rgba(239, 68, 68, 0.26); }
 
 .quick-label {
-  font-size: 24rpx;
+  font-size: 28rpx;
   color: #374151;
 }
 
@@ -288,3 +288,5 @@ page {
   line-height: 1.6;
   margin: 28rpx 40rpx 0;
 }
+
+page::after { content: ""; display: block; height: calc(101rpx + env(safe-area-inset-bottom)); }

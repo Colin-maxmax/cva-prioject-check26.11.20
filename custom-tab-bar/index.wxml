@@ -1,0 +1,6 @@
+<view class="tab-bar">
+  <view wx:for="{{tabs}}" wx:key="pagePath" class="tab {{active === item.pagePath ? 'active' : ''}}" data-url="{{item.pagePath}}" bindtap="switchTab" aria-role="button">
+    <image class="icon" src="{{active === item.pagePath ? item.selectedIconPath : item.iconPath}}" mode="aspectFit" />
+    <text>{{item.text}}</text>
+  </view>
+</view>

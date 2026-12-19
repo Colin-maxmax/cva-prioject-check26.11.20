@@ -57,6 +57,8 @@ Page({
   },
 
   onShow() {
+    const tabBar = this.getTabBar && this.getTabBar();
+    if (tabBar) tabBar.sync();
     if (!api.getToken()) {
       wx.reLaunch({ url: '/pages/login/login' });
       return;
