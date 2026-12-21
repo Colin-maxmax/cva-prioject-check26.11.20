@@ -5,7 +5,8 @@
     "ignore": [
       { "type": "folder", "value": "stroke-ai-backend-main" },
       { "type": "file", "value": "stroke-ai-backend-main.zip" },
-      { "type": "file", "value": "utils/tencent-map.local.js" }
+      { "type": "file", "value": "utils/tencent-map.local.js" },
+      { "type": "file", "value": "pages/emergency/first-aid.mp4" }
     ],
     "include": []
   },

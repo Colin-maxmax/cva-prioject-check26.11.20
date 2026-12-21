@@ -2,6 +2,21 @@
   <view class="hero"><view class="title">脑卒中急救指南</view></view>
   <view class="urgent">疑似脑卒中，请立即拨打 120。</view>
   <view class="section">
+    <view class="heading">急救科普视频</view>
+    <video wx:if="{{videoSrc}}" class="first-aid-video" src="{{videoSrc}}"
+      object-fit="contain" controls="{{true}}" autoplay="{{true}}" binderror="showVideoError"></video>
+    <block wx:else>
+      <view class="video-cover">
+        <image class="first-aid-video" src="/images/stroke-tutorial.jpg" mode="aspectFit" />
+        <button class="video-play" bindtap="playVideo" loading="{{videoLoading}}"
+          disabled="{{videoLoading}}" aria-label="播放急救科普视频">
+          <view wx:if="{{!videoLoading}}" class="video-play-triangle"></view>
+        </button>
+      </view>
+      <view wx:if="{{videoError}}" class="paragraph">{{videoError}}</view>
+    </block>
+  </view>
+  <view class="section">
     <view class="heading">一、疑似卒中，立即拨打 120</view>
     <view class="paragraph">突然口角歪斜、单侧肢体无力或言语不清时，立即拨打 120。优先等待救护车，听从调度安排，由急救人员判断送往哪家医院。</view>
     <view class="paragraph">越早就医越好。符合条件的缺血性卒中患者通常可在发病 4.5 小时内接受静脉溶栓；部分大血管闭塞患者经专业评估，可在发病 24 小时内接受取栓。具体能否治疗由医生判断。</view>

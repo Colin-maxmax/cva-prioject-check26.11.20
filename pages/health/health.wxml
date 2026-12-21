@@ -11,7 +11,7 @@
   </view>
   <view class="section">
     <view class="heading">二、快速识别</view>
-    <image class="recognition-photo" src="/pages/emergency/tutorial.jpg" mode="widthFix" lazy-load aria-label="卒中科普视频画面" />
+    <image class="recognition-photo" src="/images/stroke-tutorial.jpg" mode="widthFix" lazy-load aria-label="卒中科普视频画面" />
     <view class="photo-credit">卒中科普视频画面 · 央视频</view>
     <view class="recognition-steps">
       <view><text>1</text>看一张脸</view>

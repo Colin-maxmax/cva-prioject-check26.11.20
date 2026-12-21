@@ -14,13 +14,18 @@
     "pages/result/result",
     "pages/history/history",
     "pages/health/health",
-    "pages/emergency/emergency",
     "pages/about/about",
     "pages/changelog/changelog",
     "pages/faq/faq",
     "pages/support/support",
     "pages/ai/ai",
     "pages/profile/profile"
+  ],
+  "subPackages": [
+    {
+      "root": "pages/emergency",
+      "pages": ["emergency"]
+    }
   ],
   "window": {
     "navigationBarBackgroundColor": "#EAF3FF",
