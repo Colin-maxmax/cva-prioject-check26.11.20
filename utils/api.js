@@ -162,6 +162,9 @@ module.exports = {
   // 语音播报
   tts: function (input) { return request('tts', input); },
 
+  // 语音识别（上传录音后返回文字）
+  asr: function (input) { return request('asr', input, { timeoutMs: 30000 }); },
+
   // AI 健康助手（大模型响应较慢，单独放宽超时）
   aiChat: function (input) { return request('aiChat', input, { timeoutMs: 50000 }); },
 

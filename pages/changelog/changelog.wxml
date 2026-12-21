@@ -9,6 +9,8 @@
       <text class="version-date">2026-12-20</text>
     </view>
     <view class="version-line">· 「急救指南」新增脑卒中急救科普视频，可点击播放</view>
+    <view class="version-line">· 「健康助手」支持语音输入：输入栏可切换语音模式，按住说话自动识别并发送</view>
+    <view class="version-line">· 「健康助手」支持语音播报：右上角可开启自动播报，每条回答旁可点击喇叭重新播报</view>
     <view class="version-line">· 放大首页快捷入口和底部导航的文字</view>
     <view class="version-line">· 放大风险评估的题目、选项和提示，以及健康知识的正文和配图说明，方便阅读</view>
   </view>

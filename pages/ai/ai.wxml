@@ -2,7 +2,12 @@
   <view class="chat-head">
     <view class="head-btn" bindtap="toggleDrawer" hover-class="head-btn-hover">☰</view>
     <view class="head-title">健康助手</view>
-    <view class="head-btn" bindtap="newChat" hover-class="head-btn-hover">＋</view>
+    <view class="head-actions">
+      <view class="head-btn head-speak {{autoSpeak ? 'on' : ''}}" bindtap="toggleAutoSpeak" hover-class="head-btn-hover" aria-role="button" aria-label="{{autoSpeak ? '关闭自动播报' : '开启自动播报'}}">
+        <image class="head-speak-icon" src="{{autoSpeak ? '/images/ai/speaker-white.png' : '/images/ai/speaker-off.png'}}" mode="aspectFit" />
+      </view>
+      <view class="head-btn" bindtap="newChat" hover-class="head-btn-hover">＋</view>
+    </view>
   </view>
 
   <scroll-view scroll-y class="msg-list" scroll-into-view="{{scrollTo}}" scroll-with-animation>
@@ -23,9 +28,14 @@
     >
       <view class="msg-stack">
         <text class="msg-author">{{item.role === 'user' ? '我' : 'AI 助手'}}</text>
-        <view class="msg-bubble">
-          <text class="msg-content">{{item.content}}<text wx:if="{{item.typing}}" class="cursor">▍</text></text>
-          <text class="msg-time">{{item.time}}</text>
+        <view class="msg-line">
+          <view class="msg-bubble">
+            <text class="msg-content">{{item.content}}<text wx:if="{{item.typing}}" class="cursor">▍</text></text>
+            <text class="msg-time">{{item.time}}</text>
+          </view>
+          <view wx:if="{{item.role !== 'user' && item.content && !item.typing}}" class="msg-speak {{speakingId === item.id ? 'active' : ''}}" data-id="{{item.id}}" catchtap="speakMessage" aria-role="button" aria-label="{{speakingId === item.id ? '停止播报' : '重新播报'}}">
+            <image class="msg-speak-icon" src="{{speakingId === item.id ? '/images/ai/speaker-white.png' : '/images/ai/speaker-blue.png'}}" mode="aspectFit" />
+          </view>
         </view>
       </view>
     </view>
@@ -61,18 +71,40 @@
 
   <view class="ai-disclaimer">内容由 AI 生成，仅供参考，不能代替医生诊断。</view>
 
+  <view wx:if="{{recording}}" class="recording-tip">
+    <view class="recording-dot"></view>
+    <text class="recording-text">正在聆听，请说话…</text>
+    <text class="recording-hint">松开结束</text>
+  </view>
+
+  <view wx:if="{{recognizing}}" class="recording-tip">
+    <view class="recording-dot recognizing"></view>
+    <text class="recording-text">正在识别语音…</text>
+  </view>
+
   <view class="input-bar">
-    <input
-      class="input-box"
-      value="{{input}}"
-      placeholder="输入你的问题..."
-      maxlength="300"
-      confirm-type="send"
-      bindinput="onInput"
-      bindconfirm="onSend"
-      adjust-position
-    />
-    <button class="send-btn" bindtap="onSend" loading="{{sending}}" disabled="{{sending || typing}}">发送</button>
+    <view class="mode-btn" bindtap="toggleVoiceMode" hover-class="mode-btn-hover" aria-role="button" aria-label="{{voiceMode ? '切换为打字输入' : '切换为语音输入'}}">
+      <image class="mode-icon" src="{{voiceMode ? '/images/ai/keyboard.png' : '/images/ai/mic.png'}}" mode="aspectFit" />
+    </view>
+    <block wx:if="{{voiceMode}}">
+      <view class="hold-btn {{recording ? 'recording' : ''}} {{(sending || typing || recognizing) ? 'busy' : ''}}"
+        bindtouchstart="onHoldStart" bindtouchend="onHoldEnd" bindtouchcancel="onHoldCancel">
+        {{recognizing ? '正在识别…' : (recording ? '松开 发送' : '按住 说话')}}
+      </view>
+    </block>
+    <block wx:else>
+      <input
+        class="input-box"
+        value="{{input}}"
+        placeholder="输入你的问题..."
+        maxlength="300"
+        confirm-type="send"
+        bindinput="onInput"
+        bindconfirm="onSend"
+        adjust-position
+      />
+      <button class="send-btn" bindtap="onSend" loading="{{sending}}" disabled="{{sending || typing}}">发送</button>
+    </block>
   </view>
 
   <view class="drawer-mask" wx:if="{{showDrawer}}" bindtap="closeDrawer">

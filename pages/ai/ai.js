@@ -1,4 +1,5 @@
 const api = require('../../utils/api.js');
+const tts = require('../../utils/tts.js');
 
 const QUICK_QUESTIONS = [
   '根据我的情况，平时要注意什么？',
@@ -26,6 +27,17 @@ function storageKey() {
   return `ai_chat_sessions_${user.id || user.username || 'anon'}`;
 }
 
+function readFileBase64(filePath) {
+  return new Promise((resolve, reject) => {
+    wx.getFileSystemManager().readFile({
+      filePath,
+      encoding: 'base64',
+      success: (res) => resolve(res.data),
+      fail: () => reject(new Error('读取录音失败'))
+    });
+  });
+}
+
 Page({
   data: {
     messages: [],
@@ -37,12 +49,24 @@ Page({
     showQuick: true,
     sessions: [],
     currentId: '',
-    showDrawer: false
+    showDrawer: false,
+    recording: false,
+    recognizing: false,
+    voiceMode: false,
+    autoSpeak: false,
+    speakingId: ''
   },
 
   onLoad() {
     this.sessions = this.loadSessions();
     this.syncSessionList();
+    this.initRecorder();
+    try {
+      const saved = wx.getStorageSync('ai_auto_speak');
+      if (saved === '1') this.setData({ autoSpeak: true });
+    } catch (err) {
+      // 读取失败按关闭处理
+    }
     this.openOrCreate();
   },
 
@@ -54,11 +78,20 @@ Page({
     }
   },
 
+  onHide() {
+    this.cancelRecord();
+    tts.stop();
+    if (this.data.speakingId) this.setData({ speakingId: '' });
+  },
+
   onUnload() {
+    this._unloaded = true;
     if (this.typingTimer) {
       clearInterval(this.typingTimer);
       this.typingTimer = null;
     }
+    this.cancelRecord();
+    tts.stop();
     this.snapshotCurrent();
     if (this.current) {
       const list = (this.sessions || []).map((s) => (s.id === this.current.id ? this.current : s));
@@ -128,6 +161,8 @@ Page({
   },
 
   startNew() {
+    this.cancelRecord();
+    this.stopSpeaking();
     const session = {
       id: `s_${Date.now()}`,
       title: '新对话',
@@ -148,6 +183,8 @@ Page({
   },
 
   openById(id) {
+    this.cancelRecord();
+    this.stopSpeaking();
     const session = (this.sessions || []).find((s) => s.id === id);
     if (!session) {
       this.startNew();
@@ -210,6 +247,197 @@ Page({
 
   /* ---------- 输入与提问 ---------- */
 
+  initRecorder() {
+    if (!wx.getRecorderManager) {
+      this.recorder = null;
+      return;
+    }
+    const manager = wx.getRecorderManager();
+    this.recorder = manager;
+
+    manager.onStart(() => {
+      if (this._unloaded) return;
+      this.setData({ recording: true });
+    });
+
+    manager.onStop((res) => {
+      const discard = this._discardRecord;
+      this._discardRecord = false;
+      if (this._unloaded) return;
+      this.setData({ recording: false });
+      if (discard) return;
+      const filePath = res && res.tempFilePath;
+      const duration = (res && res.duration) || 0;
+      if (!filePath || (duration && duration < 500)) {
+        wx.showToast({ title: '说话时间太短', icon: 'none' });
+        return;
+      }
+      this.recognizeFile(filePath);
+    });
+
+    manager.onError((err) => {
+      this._discardRecord = false;
+      if (this._unloaded) return;
+      this.setData({ recording: false, recognizing: false });
+      const msg = (err && err.errMsg) || '';
+      if (/auth|deny|permission/i.test(msg)) {
+        wx.showModal({
+          title: '需要麦克风权限',
+          content: '语音输入需要使用麦克风，请在设置中允许。',
+          confirmText: '去设置',
+          success: (r) => { if (r.confirm) wx.openSetting(); }
+        });
+      } else {
+        wx.showToast({ title: '录音失败，请重试', icon: 'none' });
+      }
+    });
+  },
+
+  async recognizeFile(filePath) {
+    this.setData({ recognizing: true });
+    try {
+      const base64 = await readFileBase64(filePath);
+      const result = await api.asr({ audio: base64, format: 'mp3' });
+      const text = ((result && result.text) || '').trim();
+      if (this._unloaded) return;
+      if (!text) {
+        wx.showToast({ title: '没听清，请再说一次', icon: 'none' });
+        return;
+      }
+      this.send(text);
+    } catch (err) {
+      if (this._unloaded) return;
+      if (err.code === 'UNAUTHORIZED' || err.code === 'TOKEN_EXPIRED') {
+        wx.reLaunch({ url: '/pages/login/login' });
+        return;
+      }
+      wx.showToast({ title: (err && err.message) || '语音识别失败，请重试', icon: 'none' });
+    } finally {
+      try { wx.getFileSystemManager().unlink({ filePath }); } catch (err) { /* ignore */ }
+      if (!this._unloaded) this.setData({ recognizing: false });
+    }
+  },
+
+  showRecordAuthModal() {
+    wx.showModal({
+      title: '需要麦克风权限',
+      content: '语音输入需要使用麦克风，请在设置中允许。',
+      confirmText: '去设置',
+      success: (r) => { if (r.confirm) wx.openSetting(); }
+    });
+  },
+
+  toggleVoiceMode() {
+    if (this.data.sending || this.data.typing || this.data.recognizing) {
+      wx.showToast({ title: '请稍候再试', icon: 'none' });
+      return;
+    }
+    if (this.data.recording) this.cancelRecord();
+    this.stopSpeaking();
+    this.setData({ voiceMode: !this.data.voiceMode });
+  },
+
+  startRecording() {
+    if (!this.recorder || this.data.recording || this.data.recognizing) return;
+    this._discardRecord = false;
+    this.recorder.start({
+      duration: 30000,
+      sampleRate: 16000,
+      numberOfChannels: 1,
+      encodeBitRate: 48000,
+      format: 'mp3'
+    });
+  },
+
+  onHoldStart() {
+    if (this.data.sending || this.data.typing || this.data.recognizing) {
+      wx.showToast({ title: '请稍候再试', icon: 'none' });
+      return;
+    }
+    if (!this.recorder) {
+      wx.showToast({ title: '当前环境不支持录音', icon: 'none' });
+      return;
+    }
+    if (this.data.recording) return;
+    this.stopSpeaking();
+    wx.getSetting({
+      success: (res) => {
+        const authorized = res.authSetting && res.authSetting['scope.record'];
+        if (authorized === true) {
+          this.startRecording();
+          return;
+        }
+        if (authorized === undefined) {
+          wx.authorize({
+            scope: 'scope.record',
+            success: () => wx.showToast({ title: '麦克风已授权，请按住说话', icon: 'none' }),
+            fail: () => this.showRecordAuthModal()
+          });
+          return;
+        }
+        this.showRecordAuthModal();
+      },
+      fail: () => this.startRecording()
+    });
+  },
+
+  onHoldEnd() {
+    if (!this.data.recording || !this.recorder) return;
+    try { this.recorder.stop(); } catch (err) { /* ignore */ }
+  },
+
+  onHoldCancel() {
+    this.cancelRecord();
+  },
+
+  cancelRecord() {
+    if (!this.data.recording || !this.recorder) return;
+    this._discardRecord = true;
+    try { this.recorder.stop(); } catch (err) { /* ignore */ }
+  },
+
+  stopSpeaking() {
+    tts.stop();
+    if (this.data.speakingId) this.setData({ speakingId: '' });
+  },
+
+  playText(id, text) {
+    this.stopSpeaking();
+    this.setData({ speakingId: id });
+    tts.speak(text, {
+      onEnd: () => {
+        if (this.data.speakingId === id) this.setData({ speakingId: '' });
+      }
+    }).catch((err) => {
+      if (this.data.speakingId === id) this.setData({ speakingId: '' });
+      wx.showToast({ title: (err && err.message) || '播报失败', icon: 'none' });
+    });
+  },
+
+  toggleAutoSpeak() {
+    const next = !this.data.autoSpeak;
+    this.setData({ autoSpeak: next });
+    try {
+      wx.setStorageSync('ai_auto_speak', next ? '1' : '0');
+    } catch (err) {
+      // 保存失败不影响本次使用
+    }
+    if (!next) this.stopSpeaking();
+    wx.showToast({ title: next ? '已开启自动播报' : '已关闭自动播报', icon: 'none' });
+  },
+
+  speakMessage(e) {
+    const id = e.currentTarget.dataset.id;
+    const msg = (this.data.messages || []).find((m) => m.id === id);
+    if (!msg || !msg.content) return;
+    if (this.data.speakingId === id) {
+      this.stopSpeaking();
+      return;
+    }
+    this.cancelRecord();
+    this.playText(id, msg.content);
+  },
+
   goSupport() {
     wx.navigateTo({ url: '/pages/support/support' });
   },
@@ -266,6 +494,9 @@ Page({
       return;
     }
 
+    this.cancelRecord();
+    this.stopSpeaking();
+
     // 带上最近几条对话，让模型能联系上下文
     const history = this.data.messages
       .filter((m) => m.content)
@@ -315,6 +546,8 @@ Page({
         typing: true,
         scrollTo: 'msg-bottom'
       });
+
+      if (this.data.autoSpeak) this.playText(aiId, answer);
 
       await this.typeOut(aiId, answer);
       this.setData({ typing: false });
