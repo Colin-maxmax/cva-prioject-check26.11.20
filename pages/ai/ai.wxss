@@ -40,6 +40,27 @@ page {
   color: #1f2937;
 }
 
+.head-actions {
+  display: flex;
+  align-items: center;
+}
+
+.head-speak {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.head-speak.on {
+  background: #2F80ED;
+}
+
+.head-speak-icon {
+  width: 40rpx;
+  height: 40rpx;
+  display: block;
+}
+
 .msg-list {
   flex: 1;
   height: 0;
@@ -219,6 +240,7 @@ page {
 
 .msg-bubble {
   max-width: 100%;
+  min-width: 0;
   padding: 18rpx 22rpx;
   border-radius: 18rpx;
   display: flex;
@@ -265,24 +287,36 @@ page {
   color: rgba(255, 255, 255, 0.7);
 }
 
-.msg-actions {
+.msg-line {
   display: flex;
-  margin-top: 8rpx;
+  align-items: flex-end;
+  min-width: 0;
 }
 
-.speak-btn {
-  display: inline-block;
-  padding: 6rpx 18rpx;
-  border-radius: 20rpx;
+.from-user .msg-line {
+  justify-content: flex-end;
+}
+
+.msg-speak {
+  flex-shrink: 0;
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  margin-left: 10rpx;
   background: #eef4ff;
-  color: #2F80ED;
-  font-size: 22rpx;
-  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.speak-btn.active {
+.msg-speak.active {
   background: #2F80ED;
-  color: #fff;
+}
+
+.msg-speak-icon {
+  width: 30rpx;
+  height: 30rpx;
+  display: block;
 }
 
 .typing .msg-content {

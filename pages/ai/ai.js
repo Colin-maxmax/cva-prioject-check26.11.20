@@ -257,6 +257,12 @@ Page({
 
     manager.onStart(() => {
       if (this._unloaded) return;
+      // 手指已经松开（或已取消）才启动成功，立即停掉
+      if (!this._holding) {
+        this._discardRecord = true;
+        try { this.recorder.stop(); } catch (err) { /* ignore */ }
+        return;
+      }
       this.setData({ recording: true });
     });
 
@@ -276,11 +282,13 @@ Page({
     });
 
     manager.onError((err) => {
+      this._holding = false;
       this._discardRecord = false;
       if (this._unloaded) return;
       this.setData({ recording: false, recognizing: false });
       const msg = (err && err.errMsg) || '';
       if (/auth|deny|permission/i.test(msg)) {
+        this._recordAuthorized = false;
         wx.showModal({
           title: '需要麦克风权限',
           content: '语音输入需要使用麦克风，请在设置中允许。',
@@ -311,7 +319,11 @@ Page({
         wx.reLaunch({ url: '/pages/login/login' });
         return;
       }
-      wx.showToast({ title: (err && err.message) || '语音识别失败，请重试', icon: 'none' });
+      wx.showModal({
+        title: '语音识别失败',
+        content: (err && err.message) || '请稍后重试',
+        showCancel: false
+      });
     } finally {
       try { wx.getFileSystemManager().unlink({ filePath }); } catch (err) { /* ignore */ }
       if (!this._unloaded) this.setData({ recognizing: false });
@@ -359,38 +371,53 @@ Page({
       return;
     }
     if (this.data.recording) return;
+    this._holding = true;
     this.stopSpeaking();
+    if (this._recordAuthorized) {
+      this.startRecording();
+      return;
+    }
     wx.getSetting({
       success: (res) => {
+        if (!this._holding) return;
         const authorized = res.authSetting && res.authSetting['scope.record'];
         if (authorized === true) {
+          this._recordAuthorized = true;
           this.startRecording();
           return;
         }
         if (authorized === undefined) {
           wx.authorize({
             scope: 'scope.record',
-            success: () => wx.showToast({ title: '麦克风已授权，请按住说话', icon: 'none' }),
+            success: () => {
+              this._recordAuthorized = true;
+              wx.showToast({ title: '麦克风已授权，请按住说话', icon: 'none' });
+            },
             fail: () => this.showRecordAuthModal()
           });
           return;
         }
         this.showRecordAuthModal();
       },
-      fail: () => this.startRecording()
+      fail: () => {
+        if (this._holding) this.startRecording();
+      }
     });
   },
 
   onHoldEnd() {
+    this._holding = false;
     if (!this.data.recording || !this.recorder) return;
     try { this.recorder.stop(); } catch (err) { /* ignore */ }
   },
 
   onHoldCancel() {
+    this._holding = false;
     this.cancelRecord();
   },
 
   cancelRecord() {
+    this._holding = false;
     if (!this.data.recording || !this.recorder) return;
     this._discardRecord = true;
     try { this.recorder.stop(); } catch (err) { /* ignore */ }
